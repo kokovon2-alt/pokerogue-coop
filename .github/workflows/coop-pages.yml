@@ -25,7 +25,7 @@ concurrency:
 jobs:
   # Nothing goes live without the checks made on the PC before a commit (the build itself checks no types)
   check:
-    if: github.repository != 'pagefaultgames/pokerogue' && vars.COOP_RELAY_URL != ''
+    if: github.repository != 'pagefaultgames/pokerogue'
     timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
@@ -44,7 +44,7 @@ jobs:
   build:
     needs: check
     # Skipped until the relay's address is set
-    if: github.repository != 'pagefaultgames/pokerogue' && vars.COOP_RELAY_URL != ''
+    if: github.repository != 'pagefaultgames/pokerogue'
     timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
@@ -69,7 +69,7 @@ jobs:
           NODE_ENV: production
           VITE_BYPASS_LOGIN: "1"
           VITE_SOURCE_URL: ${{ github.server_url }}/${{ github.repository }}
-          VITE_COOP_RELAY_URL: ${{ vars.COOP_RELAY_URL }}
+          VITE_COOP_RELAY_URL: wss://pokerogue-coop.t-hussenot.workers.dev/coop
           COOP_GIT_SHA: ${{ github.sha }}
           COOP_DIRTY_HASH: clean
 
