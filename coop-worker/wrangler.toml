@@ -26,7 +26,7 @@ class_name = "Online"
 [[d1_databases]]
 binding = "BUGS_DB"
 database_name = "pokerogue-coop-bugs"
-database_id = "81bfc7ab-2e3b-4f86-9846-c965de80a901"
+database_id = "dc20e27f-65c4-41da-b756-8895a7a57b8e"
 migrations_dir = "migrations"
 
 # The room counter (D43): rooms opened and filled, by size, nothing else. Remove it and the relay counts nothing
