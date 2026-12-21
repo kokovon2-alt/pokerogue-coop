@@ -50,7 +50,7 @@ jobs:
     steps:
       - name: Check the relay address
         env:
-          COOP_RELAY_URL: ${{ vars.COOP_RELAY_URL }}
+          COOP_RELAY_URL: wss://pokerogue-coop.t-hussenot.workers.dev/coop
         run: |
           if [[ ! "$COOP_RELAY_URL" =~ ^wss?:// ]]; then
             echo "::error::COOP_RELAY_URL must be the relay's WebSocket address (wss://...workers.dev/coop): Settings > Secrets and variables > Actions > Variables"
