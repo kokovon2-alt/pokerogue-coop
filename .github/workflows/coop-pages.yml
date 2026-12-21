@@ -6,6 +6,7 @@
 # Needs: Settings > Pages > Source "GitHub Actions", and the repository variable COOP_RELAY_URL
 # (the relay, e.g. wss://pokerogue-coop-relay.<you>.workers.dev/coop).
 name: Co-op website
+# Pages deployment retrigger
 
 on:
   push:
