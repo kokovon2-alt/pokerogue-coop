@@ -57,8 +57,8 @@ tag = "v5"
 deleted_classes = ["Bugs"]
 
 [vars]
-# The address of the game's pages, as the browser sends it in `Origin` (no path, no trailing slash).
-# Several: a comma list. "*": any page may use this relay.
-ALLOWED_ORIGINS = "https://spider12223.github.io"
+# The Android Capacitor app uses https://localhost as its WebView origin.
+# GitHub Pages remains allowed for browser players.
+ALLOWED_ORIGINS = "https://spider12223.github.io,https://localhost"
 HOLD_MS = "60000"
 IDLE_ROOM_MS = "1800000"
