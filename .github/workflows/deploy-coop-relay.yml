@@ -1,0 +1,38 @@
+name: Deploy co-op relay
+
+on:
+  push:
+    branches:
+      - coop
+    paths:
+      - "coop-worker/**"
+      - ".github/workflows/deploy-coop-relay.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install Worker dependencies
+        working-directory: coop-worker
+        run: |
+          corepack enable
+          pnpm install --ignore-workspace
+      - name: Deploy relay to Cloudflare
+        working-directory: coop-worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Add CLOUDFLARE_API_TOKEN in GitHub repository Actions secrets."
+            exit 1
+          fi
+          pnpm exec wrangler deploy
