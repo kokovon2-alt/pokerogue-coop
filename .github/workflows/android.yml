@@ -37,7 +37,7 @@ jobs:
         env:
           NODE_ENV: production
           VITE_SOURCE_URL: https://github.com/kokovon2-alt/pokerogue-coop
-          VITE_COOP_RELAY_URL: ${{ vars.COOP_RELAY_URL }}
+          VITE_COOP_RELAY_URL: wss://pokerogue-coop.t-hussenot.workers.dev/coop
 
       - name: Inclure les ressources du jeu
         run: |
