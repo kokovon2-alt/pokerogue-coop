@@ -41,13 +41,28 @@ jobs:
           NODE_ENV: production
           VITE_SOURCE_URL: https://github.com/kokovon2-alt/pokerogue-coop
 
-      - name: Configurer Android background: 
-              - name: Inclure les ressources du jeu
+      - name: Inclure les ressources du jeu
         run: |
           test -d assets/images
           test -d assets/audio
           cp -a assets/. dist/
+
+      - name: Configurer Android
         run: |
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "net.pokerogue.coop",
+            "appName": "PokeRogue",
+            "webDir": "dist",
+            "server": {
+              "androidScheme": "https"
+            }
+          }
+          EOF
+
+          pnpm exec cap add android
+          pnpm exec cap sync android
+
           cat > capacitor.config.json <<'EOF'
           {
             "appId": "net.pokerogue.coop",
